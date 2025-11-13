@@ -8,6 +8,7 @@ import ReactFlow, {
   type Edge,
   addEdge,
   Background,
+  BackgroundVariant,
   Controls,
   MiniMap,
   useNodesState,
@@ -27,8 +28,10 @@ import { CustomNode } from "@/components/custom-node"
 import { CustomEdge } from "@/components/custom-edge"
 import { ContextMenu } from "@/components/context-menu"
 import { BootSequence } from "@/components/boot-sequence"
+import { ErrorBoundary } from "@/components/error-boundary"
 import { useGraphState } from "@/hooks/use-graph-state"
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts"
+import { useLocalStoragePersistence } from "@/hooks/use-local-storage-persistence"
 import type { NodeType, GraphData } from "@/types/graph"
 
 const nodeTypes: NodeTypes = {
@@ -122,6 +125,9 @@ function FlowCanvas() {
     setNodes,
     setEdges,
   )
+
+  // Add localStorage persistence with auto-save
+  const { clearStorage } = useLocalStoragePersistence(nodes, edges, setNodes, setEdges)
 
   useKeyboardShortcuts({
     onExport: exportGraph,
@@ -240,7 +246,7 @@ function FlowCanvas() {
             minZoom={0.1}
             maxZoom={2}
           >
-            <Background variant="dots" gap={20} size={1} color="rgba(0,255,65,0.1)" />
+            <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="rgba(0,255,65,0.1)" />
             <Controls className="bg-black/80 border border-green-400/30 text-green-400" showInteractive={false} />
             <MiniMap
               className="bg-black/80 border border-green-400/30"
@@ -300,8 +306,10 @@ export default function NeuroflowApp() {
   }
 
   return (
-    <ReactFlowProvider>
-      <FlowCanvas />
-    </ReactFlowProvider>
+    <ErrorBoundary>
+      <ReactFlowProvider>
+        <FlowCanvas />
+      </ReactFlowProvider>
+    </ErrorBoundary>
   )
 }

@@ -58,8 +58,20 @@ export function useGraphState(
         modified: new Date().toISOString(),
         version: "1.0.0",
       },
-      nodes,
-      edges,
+      nodes: nodes.map(node => ({
+        id: node.id,
+        type: node.type || "custom",
+        position: node.position,
+        data: node.data,
+      })),
+      edges: edges.map(edge => ({
+        id: edge.id,
+        source: edge.source,
+        target: edge.target,
+        type: edge.type,
+        data: edge.data,
+        animated: edge.animated,
+      })),
       layout: {
         algorithm: "manual",
         parameters: {},

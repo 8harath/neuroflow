@@ -5,6 +5,8 @@ import type React from "react"
 import { useState, useRef } from "react"
 import { Download, Upload, Plus, Zap, Settings, HelpCircle, Sparkles } from "lucide-react"
 import type { NodeType, GraphData } from "@/types/graph"
+import { validateGraphData, formatZodError } from "@/lib/validation"
+import { sanitizeUserInput, sanitizeTags } from "@/lib/sanitize"
 
 interface CommandBarProps {
   onExport: () => void
@@ -21,16 +23,77 @@ export function CommandBar({ onExport, onImport, onCreateNode }: CommandBarProps
     const file = event.target.files?.[0]
     if (!file) return
 
+    // Validate file size (max 10MB)
+    const maxSize = 10 * 1024 * 1024
+    if (file.size > maxSize) {
+      alert("File is too large. Maximum size is 10MB.")
+      return
+    }
+
+    // Validate file type
+    if (!file.name.endsWith(".json")) {
+      alert("Invalid file type. Please upload a JSON file.")
+      return
+    }
+
     const reader = new FileReader()
     reader.onload = (e) => {
       try {
-        const data = JSON.parse(e.target?.result as string)
-        onImport(data)
+        const rawData = JSON.parse(e.target?.result as string)
+
+        // Validate structure with Zod
+        const validation = validateGraphData(rawData)
+
+        if (!validation.success) {
+          console.error("Graph validation failed:", validation.error)
+          const errorMsg = validation.error ? formatZodError(validation.error) : "Unknown error"
+          alert(
+            `Failed to import graph. Invalid data structure:\n\n${errorMsg}\n\nPlease check the file format.`,
+          )
+          return
+        }
+
+        // Sanitize all text inputs in the validated data
+        const validatedData = validation.data!
+        const sanitizedData: GraphData = {
+          metadata: validatedData.metadata,
+          layout: validatedData.layout,
+          nodes: validatedData.nodes.map((node) => ({
+            ...node,
+            data: {
+              ...node.data,
+              label: sanitizeUserInput(node.data.label, 200),
+              description: sanitizeUserInput(node.data.description, 5000),
+              tags: sanitizeTags(node.data.tags, 20, 50),
+            },
+          })),
+          edges: validatedData.edges.map((edge) => ({
+            ...edge,
+            data: edge.data
+              ? {
+                  ...edge.data,
+                  label: edge.data.label
+                    ? sanitizeUserInput(edge.data.label, 100)
+                    : edge.data.label,
+                }
+              : undefined,
+          })),
+        }
+
+        onImport(sanitizedData)
       } catch (error) {
         console.error("Failed to import graph:", error)
-        alert("Failed to import graph. Please check the file format.")
+        alert(
+          "Failed to import graph. The file may be corrupted or not a valid JSON file.\n\nError: " +
+            (error instanceof Error ? error.message : String(error)),
+        )
       }
     }
+
+    reader.onerror = () => {
+      alert("Failed to read file. Please try again.")
+    }
+
     reader.readAsText(file)
   }
 

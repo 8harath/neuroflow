@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import type { Node } from "reactflow"
+import type { Node as FlowNode } from "reactflow"
 import { Trash2, Copy, Edit, Sparkles } from "lucide-react"
 import type { NodeType } from "@/types/graph"
 
@@ -10,7 +10,7 @@ interface ContextMenuProps {
   y: number
   onCreateNode: (type: NodeType, position?: { x: number; y: number }) => void
   onClose: () => void
-  selectedNode?: Node | null
+  selectedNode?: FlowNode | null
   onDeleteNode?: () => void
 }
 
