@@ -1,9 +1,40 @@
-# Neuroflow - Neural Network Cognitive Mapping Platform
+<div align="center">
 
-![Build Status](https://github.com/yourusername/neuroflow/workflows/CI%2FCD%20Pipeline/badge.svg)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+# 🧠 Neuroflow
 
-**Neuroflow** is a sophisticated web-based visual editor for creating, organizing, and managing interconnected networks of ideas, concepts, and information. Perfect for knowledge workers, researchers, students, and anyone who needs to visualize complex relationships between concepts.
+### Neural Network Cognitive Mapping Platform
+
+[![Build Status](https://github.com/8harath/neuroflow/workflows/CI%2FCD%20Pipeline/badge.svg)](https://github.com/8harath/neuroflow/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![Tests](https://img.shields.io/badge/tests-25%20passing-success)](/__tests__)
+[![Production Ready](https://img.shields.io/badge/production-ready-success)](https://github.com/8harath/neuroflow)
+
+**A sophisticated web-based visual editor for creating, organizing, and managing interconnected networks of ideas, concepts, and information.**
+
+[Features](#-features) • [Quick Start](#-quick-start) • [Documentation](#-usage-guide) • [Contributing](#-contributing) • [License](#-license)
+
+</div>
+
+---
+
+## 📖 Table of Contents
+
+- [✨ Features](#-features)
+- [🎯 Use Cases](#-use-cases)
+- [🚀 Quick Start](#-quick-start)
+- [📚 Usage Guide](#-usage-guide)
+- [🏗️ Architecture](#️-architecture)
+- [🧪 Testing](#-testing)
+- [🔒 Security](#-security)
+- [🚀 Deployment](#-deployment)
+- [🤝 Contributing](#-contributing)
+- [📝 License](#-license)
+
+---
+
+Perfect for knowledge workers, researchers, students, and anyone who needs to visualize complex relationships between concepts.
 
 ## ✨ Features
 
@@ -30,6 +61,19 @@
 - 🎭 **Component Library** - Radix UI for accessibility
 - 🎨 **Styling** - Tailwind CSS with dark theme
 
+## 🎯 Use Cases
+
+Neuroflow is perfect for:
+
+- 🧠 **Knowledge Management** - Organize complex information hierarchies and connections
+- 💡 **Mind Mapping** - Brainstorm and visualize ideas with flexible node structures
+- 🔬 **Research** - Map research concepts, dependencies, and relationships
+- 📋 **Project Planning** - Visualize tasks, dependencies, and project workflows
+- 🎓 **Learning** - Create visual learning maps and study aids
+- 🤔 **Problem Analysis** - Break down complex problems into manageable components
+- 🎯 **Decision Making** - Map alternatives, consequences, and decision trees
+- 🏗️ **System Design** - Visualize system architecture and component interactions
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -40,7 +84,7 @@
 
 \`\`\`bash
 # Clone the repository
-git clone https://github.com/yourusername/neuroflow.git
+git clone https://github.com/8harath/neuroflow.git
 cd neuroflow
 
 # Install dependencies
@@ -341,9 +385,10 @@ npm test -- --reporter=verbose
 
 ### Getting Help
 
-- 📖 [Documentation](https://github.com/yourusername/neuroflow/wiki)
-- 🐛 [Issue Tracker](https://github.com/yourusername/neuroflow/issues)
-- 💬 [Discussions](https://github.com/yourusername/neuroflow/discussions)
+- 📖 [Documentation](https://github.com/8harath/neuroflow#readme)
+- 🐛 [Issue Tracker](https://github.com/8harath/neuroflow/issues)
+- 💬 [Discussions](https://github.com/8harath/neuroflow/discussions)
+- 🤝 [Contributing Guide](https://github.com/8harath/neuroflow/blob/main/CONTRIBUTING.md)
 
 ## 📄 License
 
@@ -382,4 +427,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-Built with ❤️ by [Your Team]
+<div align="center">
+
+### ⭐ Star us on GitHub — it motivates us a lot!
+
+[![GitHub stars](https://img.shields.io/github/stars/8harath/neuroflow?style=social)](https://github.com/8harath/neuroflow)
+
+Built with ❤️ by the Neuroflow Community
+
+[⬆ Back to Top](#-neuroflow)
+
+</div>
